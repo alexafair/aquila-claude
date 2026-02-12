@@ -1,0 +1,604 @@
+/* ==========================================================================
+   AQUILA Insights Page — Stylesheet
+   ==========================================================================
+   Color palette derived from AQUILA branding:
+     --navy:    #0b1d3a  (dark navy, hero / navbar)
+     --blue:    #1a3c5e  (medium navy, accents)
+     --gold:    #c8a951  (gold accent, links & highlights)
+     --white:   #ffffff
+     --gray-50: #f7f7f7  (light background)
+     --gray-100:#eeeeee
+     --gray-600:#555555
+     --gray-900:#222222
+   ========================================================================== */
+
+/* ----- Reset & base ----- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #222;
+  line-height: 1.6;
+  background: #fff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ----- Utility: container ----- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   1. NAVIGATION BAR
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #0b1d3a;
+  transition: background 0.3s ease;
+}
+
+/* Slightly more opaque + shadow when user scrolls */
+.navbar--scrolled {
+  background: rgba(11, 29, 58, 0.97);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+/* Logo */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navbar__logo-svg {
+  width: 140px;
+  height: 28px;
+}
+
+/* Desktop links */
+.navbar__links {
+  display: flex;
+  gap: 32px;
+}
+
+.navbar__link {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: #fff;
+  border-bottom-color: #c8a951;
+}
+
+/* Icon buttons */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar__icon-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.navbar__icon-btn:hover {
+  color: #c8a951;
+}
+
+/* Hamburger (mobile only) */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Mobile menu */
+.navbar__mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: #0b1d3a;
+  padding: 16px 24px 24px;
+}
+
+.navbar__mobile-menu.is-open {
+  display: flex;
+}
+
+.navbar__mobile-link {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.navbar__mobile-link:hover,
+.navbar__mobile-link--active {
+  color: #c8a951;
+}
+
+/* ==========================================================================
+   2. HERO SECTION
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Gradient simulates the dark photo-overlay in the design */
+  background:
+    linear-gradient(135deg, #0b1d3a 0%, #163a5f 50%, #1a4a6e 100%);
+  margin-top: 64px; /* offset for fixed navbar */
+  overflow: hidden;
+}
+
+/* Decorative dot / line texture overlay */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(200, 169, 81, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.hero__title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.hero__subtitle {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   3. MARKET REPORTS
+   ========================================================================== */
+.market-reports {
+  padding: 72px 0;
+  background: #f7f7f7;
+}
+
+.section-heading {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0b1d3a;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+/* Card grid: 4-up on desktop, 2-up on tablet, 1-up on mobile */
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.report-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.report-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.report-card__icon {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.report-card__title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0b1d3a;
+  margin-bottom: 12px;
+  line-height: 1.35;
+}
+
+.report-card__desc {
+  font-size: 0.875rem;
+  color: #555;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.report-card__link {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #c8a951;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.report-card__link:hover {
+  color: #a8872e;
+}
+
+/* ==========================================================================
+   4. LEARNING CENTER
+   ========================================================================== */
+.learning-center {
+  padding: 72px 0;
+  background: #fff;
+}
+
+.learning-center__banner {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 380px;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Placeholder image — swap background-image for real photography */
+.learning-center__image {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, #1a3c5e 0%, #2a6090 40%, #3b82b8 100%);
+  /* When you have a real image:
+     background: url('images/learning-center.jpg') center / cover no-repeat; */
+}
+
+.learning-center__overlay {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(11, 29, 58, 0.92) 0%, rgba(11, 29, 58, 0.6) 60%, transparent 100%);
+  width: 100%;
+  padding: 48px 40px 40px;
+}
+
+.learning-center__title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.learning-center__desc {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 640px;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.learning-center__link {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #c8a951;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.learning-center__link:hover {
+  color: #e0c56e;
+}
+
+/* ==========================================================================
+   5. ARTICLES GRID
+   ========================================================================== */
+.articles {
+  padding: 72px 0;
+  background: #f7f7f7;
+}
+
+/* 3-up grid on desktop, 2-up on tablet, 1-up on mobile */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.article-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.article-card__image-link {
+  display: block;
+}
+
+/* Placeholder images — gradient tones differentiate each card */
+.article-card__image {
+  width: 100%;
+  height: 200px;
+  background: #c4c4c4;
+}
+
+.article-card__image--1 { background: linear-gradient(135deg, #2a6090, #4a90c4); }
+.article-card__image--2 { background: linear-gradient(135deg, #3b6e4f, #6ba583); }
+.article-card__image--3 { background: linear-gradient(135deg, #8b5e3c, #c89b6e); }
+.article-card__image--4 { background: linear-gradient(135deg, #5c5c8a, #8e8eb8); }
+.article-card__image--5 { background: linear-gradient(135deg, #7a4a4a, #b07070); }
+.article-card__image--6 { background: linear-gradient(135deg, #4a7a7a, #70b0a0); }
+
+.article-card__body {
+  padding: 20px 24px 24px;
+}
+
+.article-card__tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #c8a951;
+  margin-bottom: 8px;
+}
+
+.article-card__title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0b1d3a;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.article-card__title a {
+  transition: color 0.2s;
+}
+
+.article-card__title a:hover {
+  color: #1a3c5e;
+}
+
+.article-card__author {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.article-card__author strong {
+  color: #444;
+  font-weight: 600;
+}
+
+/* "View More" button */
+.articles__more {
+  text-align: center;
+  margin-top: 48px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 40px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn--outline {
+  color: #0b1d3a;
+  border: 2px solid #0b1d3a;
+  background: transparent;
+}
+
+.btn--outline:hover {
+  background: #0b1d3a;
+  color: #fff;
+}
+
+/* ==========================================================================
+   6. FOOTER
+   ========================================================================== */
+.footer {
+  background: #0b1d3a;
+  padding: 32px 0;
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer__copy {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.footer__links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer__links a {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s;
+}
+
+.footer__links a:hover {
+  color: #c8a951;
+}
+
+/* ==========================================================================
+   RESPONSIVE — Tablet (≤ 900px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .reports-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .articles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .learning-center__banner {
+    min-height: 320px;
+  }
+
+  .hero__title {
+    font-size: 2.4rem;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE — Mobile (≤ 600px)
+   ========================================================================== */
+@media (max-width: 600px) {
+  /* Show hamburger, hide desktop links */
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 280px;
+  }
+
+  .hero__content {
+    padding: 48px 16px;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1rem;
+  }
+
+  /* Reports single column */
+  .reports-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Articles single column */
+  .articles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Learning center */
+  .learning-center__banner {
+    min-height: 280px;
+  }
+
+  .learning-center__overlay {
+    padding: 32px 24px 28px;
+  }
+
+  .learning-center__title {
+    font-size: 1.5rem;
+  }
+
+  /* Footer stacks */
+  .footer__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .section-heading {
+    font-size: 1.6rem;
+  }
+}

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQUILA Commercial Real Estate — Insights</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION BAR — fixed top bar with logo + menu links
+       ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <!-- Logo -->
+      <a href="#" class="navbar__logo" aria-label="AQUILA Home">
+        <svg class="navbar__logo-svg" viewBox="0 0 160 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <text x="0" y="22" font-family="Georgia, serif" font-size="24" font-weight="700" fill="white" letter-spacing="6">AQUILA</text>
+        </svg>
+      </a>
+
+      <!-- Desktop navigation links -->
+      <nav class="navbar__links" aria-label="Main navigation">
+        <a href="#" class="navbar__link">Properties</a>
+        <a href="#" class="navbar__link navbar__link--active">Insights</a>
+        <a href="#" class="navbar__link">Services</a>
+        <a href="#" class="navbar__link">About</a>
+      </nav>
+
+      <!-- Right-side icons -->
+      <div class="navbar__actions">
+        <button class="navbar__icon-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <!-- Mobile hamburger toggle -->
+        <button class="navbar__hamburger" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile slide-out menu -->
+    <nav class="navbar__mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <a href="#" class="navbar__mobile-link">Properties</a>
+      <a href="#" class="navbar__mobile-link navbar__mobile-link--active">Insights</a>
+      <a href="#" class="navbar__mobile-link">Services</a>
+      <a href="#" class="navbar__mobile-link">About</a>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       HERO SECTION — page title + subtitle over dark background
+       ============================================================ -->
+  <section class="hero">
+    <div class="hero__overlay"></div>
+    <div class="container hero__content">
+      <h1 class="hero__title">Insights</h1>
+      <p class="hero__subtitle">Gain Valuable Market Knowledge</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MARKET REPORTS — grid of report cards
+       ============================================================ -->
+  <section class="market-reports" id="market-reports">
+    <div class="container">
+      <h2 class="section-heading">Market Reports</h2>
+      <div class="reports-grid">
+
+        <!-- Report Card 1 -->
+        <article class="report-card">
+          <div class="report-card__icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="6" width="40" height="36" rx="3" stroke="#1a3c5e" stroke-width="2" fill="none"/>
+              <rect x="10" y="26" width="6" height="10" fill="#1a3c5e"/>
+              <rect x="21" y="20" width="6" height="16" fill="#1a3c5e"/>
+              <rect x="32" y="14" width="6" height="22" fill="#1a3c5e"/>
+            </svg>
+          </div>
+          <h3 class="report-card__title">Austin Office<br>Market Report</h3>
+          <p class="report-card__desc">
+            Quarterly analysis of Austin's office market including vacancy, rental rates, and leasing activity.
+          </p>
+          <a href="#" class="report-card__link">View Full Report &rsaquo;</a>
+        </article>
+
+        <!-- Report Card 2 -->
+        <article class="report-card">
+          <div class="report-card__icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="16" width="36" height="24" rx="2" stroke="#1a3c5e" stroke-width="2" fill="none"/>
+              <path d="M6 22h36" stroke="#1a3c5e" stroke-width="2"/>
+              <rect x="12" y="8" width="24" height="8" rx="2" stroke="#1a3c5e" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <h3 class="report-card__title">Austin Industrial<br>Market Report</h3>
+          <p class="report-card__desc">
+            Key metrics on industrial supply, demand, and construction pipeline across the Austin metro.
+          </p>
+          <a href="#" class="report-card__link">View Full Report &rsaquo;</a>
+        </article>
+
+        <!-- Report Card 3 -->
+        <article class="report-card">
+          <div class="report-card__icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="10" width="32" height="28" rx="2" stroke="#1a3c5e" stroke-width="2" fill="none"/>
+              <line x1="8" y1="20" x2="40" y2="20" stroke="#1a3c5e" stroke-width="2"/>
+              <line x1="24" y1="20" x2="24" y2="38" stroke="#1a3c5e" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="report-card__title">Austin Retail<br>Market Report</h3>
+          <p class="report-card__desc">
+            An in-depth look at Austin's retail landscape including absorption, new developments, and trends.
+          </p>
+          <a href="#" class="report-card__link">View Full Report &rsaquo;</a>
+        </article>
+
+        <!-- Report Card 4 -->
+        <article class="report-card">
+          <div class="report-card__icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 6L24 12" stroke="#1a3c5e" stroke-width="2"/>
+              <path d="M24 12C30 12 36 18 36 24C36 30 30 38 24 42C18 38 12 30 12 24C12 18 18 12 24 12Z" stroke="#1a3c5e" stroke-width="2" fill="none"/>
+              <circle cx="24" cy="24" r="4" stroke="#1a3c5e" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <h3 class="report-card__title">Austin Healthcare<br>Market Report</h3>
+          <p class="report-card__desc">
+            Healthcare real estate trends, medical office performance, and emerging submarkets in Austin.
+          </p>
+          <a href="#" class="report-card__link">View Full Report &rsaquo;</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LEARNING CENTER — featured banner with image + text overlay
+       ============================================================ -->
+  <section class="learning-center" id="learning-center">
+    <div class="container">
+      <div class="learning-center__banner">
+        <!-- Placeholder gradient used; swap src for a real image -->
+        <div class="learning-center__image" role="img" aria-label="Learning Center featured image"></div>
+        <div class="learning-center__overlay">
+          <h2 class="learning-center__title">Learning Center</h2>
+          <p class="learning-center__desc">
+            Whether you're a seasoned professional or just beginning to explore commercial real estate, our Learning Center provides the resources you need to make informed decisions.
+          </p>
+          <a href="#" class="learning-center__link">Visit Learning Center &rsaquo;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ARTICLES GRID — blog-style article cards
+       ============================================================ -->
+  <section class="articles" id="articles">
+    <div class="container">
+      <div class="articles-grid">
+
+        <!-- Article 1 -->
+        <article class="article-card">
+          <a href="#" class="article-card__image-link">
+            <div class="article-card__image article-card__image--1" role="img" aria-label="Office building"></div>
+          </a>
+          <div class="article-card__body">
+            <span class="article-card__tag">Office</span>
+            <h3 class="article-card__title"><a href="#">How to Evaluate Office Space for Your Growing Team</a></h3>
+            <p class="article-card__author">By <strong>Ben Auger</strong></p>
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="article-card">
+          <a href="#" class="article-card__image-link">
+            <div class="article-card__image article-card__image--2" role="img" aria-label="Lease negotiation"></div>
+          </a>
+          <div class="article-card__body">
+            <span class="article-card__tag">Leasing</span>
+            <h3 class="article-card__title"><a href="#">5 Lease Negotiation Strategies That Save Money</a></h3>
+            <p class="article-card__author">By <strong>Bethany Perez</strong></p>
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="article-card">
+          <a href="#" class="article-card__image-link">
+            <div class="article-card__image article-card__image--3" role="img" aria-label="Austin skyline"></div>
+          </a>
+          <div class="article-card__body">
+            <span class="article-card__tag">Market Trends</span>
+            <h3 class="article-card__title"><a href="#">Austin CRE Market Outlook: What to Expect in 2026</a></h3>
+            <p class="article-card__author">By <strong>Colin Cannon</strong></p>
+          </div>
+        </article>
+
+        <!-- Article 4 -->
+        <article class="article-card">
+          <a href="#" class="article-card__image-link">
+            <div class="article-card__image article-card__image--4" role="img" aria-label="Industrial warehouse"></div>
+          </a>
+          <div class="article-card__body">
+            <span class="article-card__tag">Industrial</span>
+            <h3 class="article-card__title"><a href="#">The Rise of Flex Industrial Space in Central Texas</a></h3>
+            <p class="article-card__author">By <strong>Michael Kennedy</strong></p>
+          </div>
+        </article>
+
+        <!-- Article 5 -->
+        <article class="article-card">
+          <a href="#" class="article-card__image-link">
+            <div class="article-card__image article-card__image--5" role="img" aria-label="Commercial property"></div>
+          </a>
+          <div class="article-card__body">
+            <span class="article-card__tag">Investment</span>
+            <h3 class="article-card__title"><a href="#">Understanding Cap Rates in Today's Commercial Market</a></h3>
+            <p class="article-card__author">By <strong>Sarah Mitchell</strong></p>
+          </div>
+        </article>
+
+        <!-- Article 6 -->
+        <article class="article-card">
+          <a href="#" class="article-card__image-link">
+            <div class="article-card__image article-card__image--6" role="img" aria-label="Retail storefront"></div>
+          </a>
+          <div class="article-card__body">
+            <span class="article-card__tag">Retail</span>
+            <h3 class="article-card__title"><a href="#">Retail Space Trends: From Pop-Ups to Long-Term Anchors</a></h3>
+            <p class="article-card__author">By <strong>David Putman</strong></p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- View More button -->
+      <div class="articles__more">
+        <a href="#" class="btn btn--outline">View More Articles</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER — minimal site footer
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">&copy; 2026 AQUILA Commercial Real Estate. All rights reserved.</p>
+      <nav class="footer__links" aria-label="Footer navigation">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
